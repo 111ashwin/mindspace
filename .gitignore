@@ -1,0 +1,174 @@
+
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.python-version
+
+# ==========================================
+# Virtual Environments
+# ==========================================
+.venv/
+venv/
+env/
+ENV/
+virtualenv/
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+*.pem
+*.key
+credentials.json
+service-account.json
+
+# ==========================================
+# PyCharm / JetBrains
+# ==========================================
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ==========================================
+# VS Code
+# ==========================================
+.vscode/
+.history/
+
+# ==========================================
+# macOS
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ==========================================
+# Windows
+# ==========================================
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Python Build and Distribution
+# ==========================================
+build/
+dist/
+develop-eggs/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+MANIFEST
+
+# ==========================================
+# Testing and Code Coverage
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+.hypothesis/
+test-results/
+
+# ==========================================
+# Linting and Formatting
+# ==========================================
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.cache/
+
+# ==========================================
+# Application Logs
+# ==========================================
+logs/
+*.log
+*.log.*
+*.pid
+
+# ==========================================
+# Local Databases and Backups
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+backups/
+postgres_data/
+pgdata/
+redis_data/
+dump.rdb
+
+# ==========================================
+# Docker
+# ==========================================
+docker-compose.override.yml
+
+# ==========================================
+# AI / ML / Vector Databases
+# ==========================================
+models_cache/
+model_weights/
+.chroma/
+chroma_db/
+vector_store/
+faiss_index/
+huggingface_cache/
+*.safetensors
+*.gguf
+
+# ==========================================
+# Application Generated Files
+# ==========================================
+uploads/
+downloads/
+temp/
+tmp/
+generated/
+storage/
+
+# ==========================================
+# Frontend (React / Node.js)
+# ==========================================
+node_modules/
+.next/
+.nuxt/
+.vite/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*~
