@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 
-from app.modules import auth, peer, extras
+from app.core.middleware import install
+from app.modules import auth, peer, extras, realtime, management
 
-app = FastAPI(title="MindSpace development backend", version="0.1.0")
-for r in (auth.router, peer.router, extras.router):
+app = FastAPI(title="MindSpace development backend", version="0.2.0")
+install(app)
+for r in (auth.router, peer.router, extras.router, realtime.router, management.router):
     app.include_router(r, prefix="/api/v1")
 
 

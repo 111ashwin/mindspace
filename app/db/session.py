@@ -18,9 +18,7 @@ class Record(Base):
     __table_args__ = (UniqueConstraint("kind", "key"),)
 
 
-engine = create_engine(
-    os.getenv("DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/mindspace")
-)
+engine = create_engine(os.getenv("DATABASE_URL", "sqlite:///./mindspace.db"))
 Session = sessionmaker(engine, expire_on_commit=False)
 
 

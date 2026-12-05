@@ -48,7 +48,9 @@ def slots(id: int, u=Depends(current), s=Depends(db)):
     return [
         out(r)
         for r in rows(s, "slot", id)
-        if not any(b.data["slot"] == r.id for b in rows(s, "booking"))
+        if not any(
+            b.data["slot"] == r.id and b.data["status"] == "BOOKED" for b in rows(s, "booking")
+        )
     ]
 
 

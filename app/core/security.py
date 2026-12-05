@@ -4,13 +4,10 @@ import secrets
 import time
 
 from argon2 import PasswordHasher
-from dotenv import load_dotenv
 from fastapi import HTTPException, Depends
 from fastapi.security import HTTPBearer
 
 from app.db.session import db, Record
-
-load_dotenv()
 
 secret = os.environ.get("JWT_SECRET")
 if not secret or len(secret) < 32:

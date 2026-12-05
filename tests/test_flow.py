@@ -27,3 +27,14 @@ def test_flow():
     assert c.get(f'/api/v1/chat/{id}/messages',headers=other).status_code==403
     assert c.post(f'/api/v1/chat/{id}/end',headers=b).status_code==200
     assert c.post(f'/api/v1/chat/{id}/feedback',json={'rating':5},headers=a).status_code==200
+
+def test_realtime():
+    def login(email):
+        return c.post('/api/v1/auth/login',json={'email':email,'password':'password-123456'}).json()['access_token']
+    a=login('a@example.test'); b=login('b@example.test'); h={'Authorization':'Bearer '+a}
+    sid=c.post('/api/v1/matching/request',json={'topics':['work'],'language':'en'},headers=h).json()['session_id']
+    with c.websocket_connect(f'/api/v1/ws/chat/{sid}') as ws:
+        ws.send_json({'token':a}); assert ws.receive_json()['type']=='messages'
+        ws.send_json({'type':'message','text':'WebSocket test'}); assert ws.receive_json()['type']=='ack'
+    assert c.get(f'/api/v1/chat/{sid}/messages',headers={'Authorization':'Bearer '+b}).json()[0]['text']=='WebSocket test'
+    assert c.get('/health').headers['X-Request-ID']
