@@ -21,3 +21,12 @@ from app.db import chat_models
 from app.db import business
 from app.db import notification
 from app.db import rbac
+from app.db import subscription_plan
+from app.db import entities
+
+if engine.dialect.name == "sqlite":
+    from sqlalchemy import event
+
+    @event.listens_for(engine, "connect")
+    def _enable_foreign_keys(connection, _):
+        connection.execute("PRAGMA foreign_keys=ON")

@@ -7,7 +7,7 @@ from app.db.session import db
 from app.db.repository import get, update
 from app.db.rbac import RolePermission
 from app.db.business import Audit
-from app.services.business import now
+from app.services.business import now, lock
 
 router = APIRouter()
 
@@ -29,6 +29,7 @@ def catalog(u=Depends(require("manage_users")), s=Depends(db)):
 @router.put("/admin/users/{id}/roles")
 def change_roles(id: int, p: Roles, u=Depends(require("manage_users")), s=Depends(db)):
     target = get(s, "user", id)
+    lock(s, id)
     s.refresh(target, with_for_update=True)
     if id == u.id or "admin" in roles_for(s, id) or "admin" in p.roles:
         raise HTTPException(403, "Protected administrator")

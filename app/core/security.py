@@ -1,19 +1,19 @@
+import jwt
 import os
 import secrets
 import time
 
-import jwt
 from argon2 import PasswordHasher
 from dotenv import load_dotenv
 from fastapi import HTTPException, Depends
 from fastapi.security import HTTPBearer
 
-from app.db.session import db, Record
+from app.db.entities import User
 
 load_dotenv()
+from app.db.session import db
 
 secret = os.environ.get("JWT_SECRET")
-
 if not secret or len(secret) < 32:
     raise RuntimeError("Set JWT_SECRET to at least 32 characters")
 passwords = PasswordHasher()
@@ -50,7 +50,7 @@ def decode(t, kind):
 
 def current(t=Depends(bearer), s=Depends(db)):
     p = decode(t.credentials, "access")
-    u = s.get(Record, int(p["sub"]))
+    u = s.get(User, int(p["sub"]))
     if not u or u.kind != "user" or u.data.get("disabled"):
         raise HTTPException(401, "Account unavailable")
     from app.core.permissions import permissions_for

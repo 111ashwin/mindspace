@@ -3,7 +3,7 @@ from sqlalchemy import select
 from fastapi import HTTPException
 from app.db.session import Record
 from app.db.business import Wallet,Ledger,Subscription,Usage
-PLANS={'free':{'price':0,'daily_chats':3},'plus':{'price':19900,'daily_chats':20}}
+from app.services.plans import get_plan
 def now():return datetime.now(timezone.utc)
 def lock(s,uid):return s.scalar(select(Record).where(Record.id==uid).with_for_update())
 def wallet(s,uid):
@@ -20,5 +20,5 @@ def plan(s,uid):
 def consume(s,uid):
     day=now().date().isoformat(); r=s.get(Usage,(uid,day))
     if not r:r=Usage(user_id=uid,day=day,count=0);s.add(r)
-    if r.count>=PLANS[plan(s,uid)]['daily_chats']:raise HTTPException(429,'Daily chat quota reached')
+    if r.count>=get_plan(s,plan(s,uid)).daily_chats:raise HTTPException(429,'Daily chat quota reached')
     r.count+=1;s.flush()

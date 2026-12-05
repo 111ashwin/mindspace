@@ -1,3 +1,4 @@
+from app.db.entities import User
 from fastapi import APIRouter,Depends,HTTPException
 from pydantic import BaseModel,Field
 from sqlalchemy import select
@@ -24,7 +25,7 @@ def register(p:Register,s=Depends(db)):
     except IntegrityError:raise HTTPException(409,'Account exists')
 @router.post('/login')
 def login(p:Login,s=Depends(db)):
-    u=s.scalar(select(Record).where(Record.kind=='user',Record.key==p.email.lower()))
+    u=s.scalar(select(User).where(User.email==p.email.lower()))
     try:
         if not u or u.data.get('disabled') or not passwords.verify(u.data['password'],p.password):raise ValueError()
     except Exception:raise HTTPException(401,'Invalid credentials')
@@ -32,7 +33,7 @@ def login(p:Login,s=Depends(db)):
 @router.post('/refresh')
 def refresh(p:Refresh,s=Depends(db)):
     d=decode(p.refresh_token,'refresh');r=s.scalar(select(Record).where(Record.kind=='refresh',Record.key==d['jti']).with_for_update())
-    u=s.get(Record,int(d['sub']))
+    u=s.get(User,int(d['sub']))
     if not r or not u or u.data.get('disabled'):raise HTTPException(401,'Invalid session')
     s.delete(r);return issue(s,u)
 @router.post('/logout')

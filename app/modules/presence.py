@@ -1,3 +1,4 @@
+from app.db.entities import User
 import asyncio
 from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, HTTPException, Query
 from app.core.security import current, decode
@@ -32,7 +33,7 @@ async def events(ws: WebSocket):
         def authorize():
             decode(token, "access")
             with Session() as s:
-                u = s.get(Record, uid)
+                u = s.get(User, uid)
                 if not u or u.kind != "user" or u.data.get("disabled") or "self" not in permissions_for(s, uid):
                     raise HTTPException(401, "Account unavailable")
         await asyncio.to_thread(authorize)

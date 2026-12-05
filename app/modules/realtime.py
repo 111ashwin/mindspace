@@ -1,3 +1,4 @@
+from app.db.entities import User
 import asyncio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, HTTPException
 from app.core.security import decode
@@ -15,7 +16,7 @@ async def chat(ws:WebSocket,id:int):
         seen=None
         while True:
             with Session() as s:
-                decode(token,'access'); u=s.get(Record,uid)
+                decode(token,'access'); u=s.get(User,uid)
                 if not u or u.kind!='user' or u.data.get('disabled') or 'self' not in permissions_for(s,uid):raise HTTPException(401)
                 c=access(s,id,u)
                 if c.data['status']!='ACTIVE' or blocked(s,c.owner,c.data['listener']):
@@ -27,7 +28,7 @@ async def chat(ws:WebSocket,id:int):
             except asyncio.TimeoutError:continue
             if payload.get('type')=='message':
                 with Session() as s:
-                    u=s.get(Record,uid); result=send(id,Message(text=payload.get('text')),u,s)
+                    u=s.get(User,uid); result=send(id,Message(text=payload.get('text')),u,s)
                 await ws.send_json({'type':'ack','message':result})
     except WebSocketDisconnect:pass
     except (HTTPException,ValueError,TypeError,AttributeError,asyncio.TimeoutError):

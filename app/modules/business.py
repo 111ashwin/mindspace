@@ -8,7 +8,8 @@ from app.core.permissions import require,ROLES,assign,roles_for,permissions_for
 from app.db.session import db,Record
 from app.db.business import Assessment,Wallet,Ledger,Payment,Subscription,Usage,Audit
 from app.db.repository import rows,out,update,get,add
-from app.services.business import now,lock,wallet,move,plan,PLANS
+from app.services.business import now,lock,wallet,move,plan
+from app.services.plans import get_plan, list_plans
 router=APIRouter()
 class Answers(BaseModel): mood:int=Field(ge=1,le=5); rest:int=Field(ge=1,le=5); connection:int=Field(ge=1,le=5)
 @router.get('/wellness/questionnaire')
@@ -22,7 +23,7 @@ class UserChange(BaseModel): disabled:bool|None=None;role:str|None=None
 @router.patch('/admin/users/{id}')
 def change(id:int,p:UserChange,u=Depends(require('manage_users')),s=Depends(db)):
     if id==u.id:raise HTTPException(409,'Cannot modify own account')
-    r=get(s,'user',id);s.refresh(r,with_for_update=True)
+    r=get(s,'user',id);lock(s,id);s.refresh(r,with_for_update=True)
     if 'admin' in roles_for(s,id) or p.role=='admin':raise HTTPException(403,'Admin changes require offline provisioning')
     if p.role is not None and p.role not in ROLES:raise HTTPException(422,'Unknown role')
     changes=p.model_dump(exclude_none=True);update(r,**changes)
@@ -51,15 +52,17 @@ def confirm(id:int,u=Depends(require('test_payments')),s=Depends(db)):
     if r.status=='PENDING':move(s,r.user_id,r.amount,f'test-payment:{id}');r.status='PAID';s.commit()
     return {'status':r.status,'test':True}
 @router.get('/subscriptions/plans')
-def plans():return [{'id':k,**v,'currency':'INR','unit':'paise'} for k,v in PLANS.items()]
+def plans(s=Depends(db)):
+    return [{'id':p.code,'price':p.price,'daily_chats':p.daily_chats,'duration_days':p.duration_days,'currency':'INR','unit':'paise'} for p in list_plans(s)]
 @router.get('/subscriptions/me')
 def subscription(u=Depends(current),s=Depends(db)):
-    p=plan(s,u.id);usage=s.get(Usage,(u.id,now().date().isoformat()));return {'plan':p,'used':usage.count if usage else 0,'limit':PLANS[p]['daily_chats']}
+    p=plan(s,u.id);usage=s.get(Usage,(u.id,now().date().isoformat()));return {'plan':p,'used':usage.count if usage else 0,'limit':get_plan(s,p).daily_chats}
 @router.post('/subscriptions/plus')
 def purchase(u=Depends(current),s=Depends(db)):
     lock(s,u.id)
     if plan(s,u.id)=='plus':raise HTTPException(409,'Already subscribed')
-    move(s,u.id,-PLANS['plus']['price'],f'subscription:{uuid.uuid4()}');s.merge(Subscription(user_id=u.id,plan='plus',expires=(now()+timedelta(days=30)).isoformat()));s.commit();return {'plan':'plus'}
+    config=get_plan(s,'plus')
+    move(s,u.id,-config.price,f'subscription:{uuid.uuid4()}');s.merge(Subscription(user_id=u.id,plan='plus',expires=(now()+timedelta(days=config.duration_days)).isoformat()));s.commit();return {'plan':'plus'}
 @router.post('/presence/heartbeat')
 def heartbeat(device: str = 'default', u=Depends(current)):
     from app.services.presence import heartbeat as beat

@@ -1,3 +1,4 @@
+from app.db.entities import User
 from fastapi import HTTPException
 from app.core.permissions import permissions_for
 from sqlalchemy import select
@@ -14,7 +15,7 @@ def allocate(s,u,p,commit=True):
     s.execute(select(Record).where(Record.kind=='user').order_by(Record.id).with_for_update()).all()
     if any(r.data['status']=='ACTIVE' and u.id in (r.owner,r.data['listener']) for r in rows(s,'chat')):raise HTTPException(409,'Active chat exists')
     busy={x for r in rows(s,'chat') if r.data['status']=='ACTIVE' for x in (r.owner,r.data['listener'])}
-    candidates=[r for r in rows(s,'listener') if r.owner!=u.id and r.owner not in busy and r.data['approved'] and r.data['available'] and r.data['language']==p.language and not blocked(s,u.id,r.owner) and not s.get(Record,r.owner).data.get('disabled') and 'listen' in permissions_for(s,r.owner)]
+    candidates=[r for r in rows(s,'listener') if r.owner!=u.id and r.owner not in busy and r.data['approved'] and r.data['available'] and r.data['language']==p.language and not blocked(s,u.id,r.owner) and not s.get(User,r.owner).data.get('disabled') and 'listen' in permissions_for(s,r.owner)]
     candidates=[r for r in candidates if set(r.data['topics']) & set(p.topics)]
     if not candidates: return {'status':'NO_MATCH','session_id':None}
     r=max(candidates,key=lambda r:len(set(r.data['topics'])&set(p.topics)))

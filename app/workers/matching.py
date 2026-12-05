@@ -1,4 +1,5 @@
 """Run separately: python -m app.workers.matching."""
+from app.db.entities import User
 import logging
 import time
 from fastapi import HTTPException
@@ -20,7 +21,7 @@ def tick():
                 r = s.get(Record, id)
                 if not r:
                     continue
-                u = s.get(Record, r.owner)
+                u = s.get(User, r.owner)
                 if not u or u.data.get("disabled"):
                     s.refresh(r, with_for_update=True)
                     if r.data["status"] == "SEARCHING":

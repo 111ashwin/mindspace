@@ -8,7 +8,9 @@ from sqlalchemy import select
 from app.core.security import current
 from app.db.business import Payment, Subscription
 from app.db.session import db
-from app.services.business import PLANS, lock, move, now, plan
+from app.services.business import lock, move, now, plan
+
+from app.services.plans import get_plan
 
 router = APIRouter()
 
@@ -37,7 +39,8 @@ def renew_subscription(u=Depends(current), s=Depends(db)):
     subscription = s.get(Subscription, u.id)
     if not subscription or plan(s, u.id) != 'plus':
         raise HTTPException(409, 'Active Plus subscription required')
-    move(s, u.id, -PLANS['plus']['price'], f'renewal:{uuid4()}')
-    subscription.expires = (datetime.fromisoformat(subscription.expires) + timedelta(days=30)).isoformat()
+    config = get_plan(s, 'plus')
+    move(s, u.id, -config.price, f'renewal:{uuid4()}')
+    subscription.expires = (datetime.fromisoformat(subscription.expires) + timedelta(days=config.duration_days)).isoformat()
     s.commit()
     return {'plan': 'plus', 'expires': subscription.expires}

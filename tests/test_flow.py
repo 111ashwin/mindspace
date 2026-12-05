@@ -10,6 +10,8 @@ c=TestClient(app)
 def test_flow():
     Base.metadata.drop_all(engine);Base.metadata.create_all(engine)
     with Session() as s:
+        from app.services.plans import seed_plans
+        seed_plans(s)
         add(s,'user',0,{'role':'admin','password':passwords.hash('admin-password-123'),'alias':'admin'},'admin@example.test');s.commit()
     def headers(t):return {'Authorization':'Bearer '+t['access_token']}
     def register(email):

@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from app.main import app
-from app.db.session import Session, Record
+from app.db.session import Session
+from app.db.entities import User
 from sqlalchemy import select
 
 
@@ -12,7 +13,7 @@ def test_multiple_roles_and_revocation():
     admin = login('admin@example.test', 'admin-password-123')
     user = login('c@example.test', 'password-123456')
     with Session() as s:
-        uid = s.scalar(select(Record.id).where(Record.key == 'c@example.test'))
+        uid = s.scalar(select(User.id).where(User.email == 'c@example.test'))
     path = f'/api/v1/admin/users/{uid}/roles'
     assert c.put(path, headers=user, json={'roles':['admin']}).status_code == 403
     assert c.put(path, headers=admin, json={'roles':['admin']}).status_code == 403
