@@ -4,6 +4,8 @@ from pydantic import BaseModel,Field
 from app.core.security import current,admin
 from app.db.session import db
 from app.db.repository import *
+from app.services.appointments import create_slot, available_slot, commit_booking, timestamp
+from datetime import datetime, timezone
 router=APIRouter()
 class Text(BaseModel):text:str=Field(min_length=1,max_length=2000)
 class Expert(BaseModel):name:str=Field(min_length=2,max_length=100);specialty:str;verified:bool=False
@@ -15,17 +17,18 @@ def expert(p:Expert,u=Depends(admin),s=Depends(db)):
 def experts(u=Depends(current),s=Depends(db)):return [out(r) for r in rows(s,'expert') if r.data['verified']]
 @router.post('/admin/experts/{id}/slots')
 def slot(id:int,p:Slot,u=Depends(admin),s=Depends(db)):
-    get(s,'expert',id);r=add(s,'slot',id,p.model_dump());s.commit();return out(r)
+    r = create_slot(s, id, p.start, p.end)
+    s.commit()
+    return out(r)
 @router.get('/experts/{id}/slots')
 def slots(id:int,u=Depends(current),s=Depends(db)):return [out(r) for r in rows(s,'slot',id) if not any(b.data['slot']==r.id and b.data['status']=='BOOKED' for b in rows(s,'booking'))]
 @router.post('/bookings/{slot_id}')
 def book(slot_id:int,u=Depends(current),s=Depends(db)):
-    from sqlalchemy.exc import IntegrityError
-    r=get(s,'slot',slot_id)
-    if not get(s,'expert',r.owner).data['verified']:raise HTTPException(409,'Expert unavailable')
-    try:
-        b=add(s,'booking',u.id,{'slot':slot_id,'status':'BOOKED'},str(slot_id));s.commit();return out(b)
-    except IntegrityError:raise HTTPException(409,'Slot unavailable')
+    available_slot(s, slot_id)
+    b = add(s, 'booking', u.id, {'slot': slot_id, 'status': 'BOOKED'}, str(slot_id))
+    add(s, 'notification', u.id, {'type': 'BOOKING_CREATED', 'read': False})
+    commit_booking(s)
+    return out(b)
 @router.get('/bookings')
 def bookings(u=Depends(current),s=Depends(db)):return [out(r) for r in rows(s,'booking',u.id)]
 @router.post('/community/posts')

@@ -4,7 +4,7 @@ from fastapi import APIRouter,Depends,HTTPException
 from pydantic import BaseModel,Field
 from sqlalchemy import select,delete
 from app.core.security import current
-from app.core.permissions import require,ROLES
+from app.core.permissions import require,ROLES,assign,roles_for,permissions_for
 from app.db.session import db,Record
 from app.db.business import Assessment,Wallet,Ledger,Payment,Subscription,Usage,Audit
 from app.db.repository import rows,out,update,get,add
@@ -23,16 +23,17 @@ class UserChange(BaseModel): disabled:bool|None=None;role:str|None=None
 def change(id:int,p:UserChange,u=Depends(require('manage_users')),s=Depends(db)):
     if id==u.id:raise HTTPException(409,'Cannot modify own account')
     r=get(s,'user',id);s.refresh(r,with_for_update=True)
-    if r.data.get('role')=='admin' or p.role=='admin':raise HTTPException(403,'Admin changes require offline provisioning')
+    if 'admin' in roles_for(s,id) or p.role=='admin':raise HTTPException(403,'Admin changes require offline provisioning')
     if p.role is not None and p.role not in ROLES:raise HTTPException(422,'Unknown role')
     changes=p.model_dump(exclude_none=True);update(r,**changes)
+    if p.role is not None: assign(s,id,[p.role])
     if p.disabled:
         for x in rows(s,'refresh',id):s.delete(x)
     s.add(Audit(actor=u.id,target=id,action=str(changes),created_at=now().isoformat()));s.commit();return {'id':id,'role':r.data['role'],'disabled':r.data.get('disabled',False)}
 @router.get('/admin/audit')
 def audit(u=Depends(require('manage_users')),s=Depends(db)):return [{'actor':r.actor,'target':r.target,'action':r.action,'created_at':r.created_at} for r in s.scalars(select(Audit).order_by(Audit.id.desc()).limit(100))]
 @router.get('/users/me/permissions')
-def permissions(u=Depends(current)):return sorted(ROLES.get(u.data['role'],set()))
+def permissions(u=Depends(current),s=Depends(db)):return sorted(permissions_for(s,u.id))
 @router.get('/wallet')
 def balance(u=Depends(current),s=Depends(db)):
     w=s.get(Wallet,u.id);return {'balance':w.balance if w else 0,'currency':'INR','unit':'paise','transactions':[{'id':r.id,'amount':r.amount,'reference':r.reference} for r in s.scalars(select(Ledger).where(Ledger.user_id==u.id).order_by(Ledger.id.desc()).limit(100))],'payments_enabled':False}

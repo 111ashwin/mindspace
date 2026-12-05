@@ -83,10 +83,13 @@ class Reschedule(BaseModel):slot_id:int
 def reschedule(id:int,p:Reschedule,u=Depends(current),s=Depends(db)):
     b=owned(s,'booking',id,u);s.refresh(b,with_for_update=True)
     if b.data['status']!='BOOKED':raise HTTPException(409,'Booking inactive')
-    slot=get(s,'slot',p.slot_id);s.refresh(slot,with_for_update=True)
-    if not get(s,'expert',slot.owner).data['verified']:raise HTTPException(409,'Expert unavailable')
-    if any(x.id!=b.id and x.data['slot']==slot.id and x.data['status']=='BOOKED' for x in rows(s,'booking')):raise HTTPException(409,'Slot unavailable')
-    update(b,slot=slot.id);b.key=str(slot.id);notify(s,u.id,'BOOKING_RESCHEDULED');s.commit();return out(b)
+    from app.services.appointments import available_slot, commit_booking
+    slot = available_slot(s, p.slot_id, b.id)
+    update(b, slot=slot.id)
+    b.key = str(slot.id)
+    notify(s, u.id, 'BOOKING_RESCHEDULED')
+    commit_booking(s)
+    return out(b)
 @router.get('/admin/users')
 def users(offset: int = 0, limit: int = 50, role: str | None = None, disabled: bool | None = None, search: str = '', u=Depends(require('manage_users')), s=Depends(db)):
     if offset < 0 or not 1 <= limit <= 100:

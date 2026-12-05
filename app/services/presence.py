@@ -7,7 +7,7 @@ from fastapi import HTTPException
 @lru_cache(maxsize=1)
 def client():
     import redis
-    return redis.Redis.from_url(os.environ['REDIS_URL'], socket_timeout=2, socket_connect_timeout=2, decode_responses=True)
+    return redis.Redis.from_url(os.environ['REDIS_URL'], socket_timeout=2, socket_connect_timeout=2, decode_responses=True, max_connections=50)
 
 
 def heartbeat(user_id, device):
@@ -21,6 +21,7 @@ def heartbeat(user_id, device):
             p.expire(key, 120)
             p.set(f'mindspace:lastseen:{user_id}', str(now), ex=86400 * 30)
             p.execute()
+        publish(user_id)
         return {'online': True, 'ttl_seconds': 60}
     except Exception as exc:
         raise HTTPException(503, 'Presence unavailable') from exc
@@ -35,3 +36,17 @@ def status(user_id):
         return {'online': bool(count), 'devices': count, 'last_seen': datetime.fromtimestamp(float(last), timezone.utc).isoformat() if last else None}
     except Exception as exc:
         raise HTTPException(503, 'Presence unavailable') from exc
+
+
+def publish(user_id):
+    client().publish(f"mindspace:events:{user_id}", "refresh")
+
+
+def disconnect(user_id, device):
+    try:
+        r = client()
+        r.zrem(f"mindspace:devices:{user_id}", device)
+        publish(user_id)
+        return status(user_id)
+    except Exception as exc:
+        raise HTTPException(503, "Presence unavailable") from exc

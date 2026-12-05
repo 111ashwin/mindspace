@@ -7,6 +7,12 @@ def rows(s,kind,owner=None):
     return list(s.scalars(q.order_by(Record.id)))
 def add(s,kind,owner,data,key=None):
     r=Record(kind=kind,owner=owner,data=data,key=key);s.add(r);s.flush()
+    if kind == "user":
+        from app.core.permissions import assign, seed
+        from app.db.rbac import Role
+        if not s.get(Role, "user"):
+            seed(s)
+        assign(s, r.id, [data["role"]])
     if kind == "notification":
         from app.db.notification import Notification
         s.add(Notification(id=r.id,user_id=owner,category=data["type"],read=bool(data.get("read"))))

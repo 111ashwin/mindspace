@@ -1,6 +1,7 @@
 import asyncio
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, HTTPException
 from app.core.security import decode
+from app.core.permissions import permissions_for
 from app.db.session import Session,Record
 from app.modules.peer import access, messages, send, Message, blocked
 router=APIRouter()
@@ -15,7 +16,7 @@ async def chat(ws:WebSocket,id:int):
         while True:
             with Session() as s:
                 decode(token,'access'); u=s.get(Record,uid)
-                if not u or u.kind!='user' or u.data.get('disabled'):raise HTTPException(401)
+                if not u or u.kind!='user' or u.data.get('disabled') or 'self' not in permissions_for(s,uid):raise HTTPException(401)
                 c=access(s,id,u)
                 if c.data['status']!='ACTIVE' or blocked(s,c.owner,c.data['listener']):
                     await ws.close(1008);return

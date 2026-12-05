@@ -20,3 +20,4 @@ def db():
 from app.db import chat_models
 from app.db import business
 from app.db import notification
+from app.db import rbac

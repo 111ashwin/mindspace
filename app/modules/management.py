@@ -3,7 +3,8 @@ from fastapi import APIRouter,Depends,HTTPException
 from pydantic import BaseModel,Field
 from app.core.security import current,admin
 from app.db.session import db
-from app.db.repository import rows,get,out,update
+from app.db.repository import rows,get,out,update,add
+from app.services.appointments import lock_record
 router=APIRouter()
 @router.get('/listeners/favorites')
 def favorites(u=Depends(current),s=Depends(db)):
@@ -14,9 +15,15 @@ def favorites(u=Depends(current),s=Depends(db)):
     return list({r['listener_id']:r for r in result}.values())
 @router.post('/bookings/{id}/cancel')
 def cancel(id:int,u=Depends(current),s=Depends(db)):
-    b=get(s,'booking',id)
+    b=lock_record(s,'booking',id)
     if b.owner!=u.id:raise HTTPException(403,'Forbidden')
-    update(b,status='CANCELLED');b.key=None;s.commit();return out(b)
+    if b.data['status'] == 'CANCELLED':
+        return out(b)
+    if b.data['status'] != 'BOOKED':
+        raise HTTPException(409, 'Booking inactive')
+    update(b,status='CANCELLED');b.key=None
+    add(s,'notification',u.id,{'type':'BOOKING_CANCELLED','read':False})
+    s.commit();return out(b)
 class Review(BaseModel):status:str=Field(pattern='^(RESOLVED|DISMISSED)$')
 @router.patch('/admin/reports/{id}')
 def review(id:int,p:Review,u=Depends(require("moderate")),s=Depends(db)):
