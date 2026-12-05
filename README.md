@@ -39,3 +39,7 @@ Run `alembic upgrade head` before starting. Seven new relational tables coexist 
 Back up the database, install requirements, run `alembic upgrade head` (0004_listener_roles), then run the server. Existing approved listeners with role user are promoted to listener. Moderators can review reports and approve posts/comments. Payment status is owner-only. Subscription cancellation is immediate without refund (development policy); renewal is manual and debits the wallet. No live payments are supported.
 
 Black configuration is included. Black could not be installed in the build environment, so formatting has NOT been executed. On your Mac run `pip install -r requirements-dev.txt`, `python -m black .`, then `python -m black --check .`. Postman requests are templates. Run `PYTHONPATH=. pytest -q` for the SQLite regression suite. Redis, PostgreSQL concurrency, AI, live payments and full normalization remain pending.
+
+## v0.7.0 incremental stabilization
+Back up the database, then run `alembic upgrade head` (0005_notifications).
+Notifications now use a relational read model with legacy ID preservation and dual writes. Do not run older application versions against this schema concurrently. Admin listing supports offset, limit, role, disabled and search. Presence supports device query parameter and last seen (30-day retention); Redis is required. Black configuration retained; run `python -m black .` locally. Redis, PostgreSQL and Black were not available for verification. Other planned modules remain incomplete.
