@@ -38,3 +38,17 @@ def test_realtime():
         ws.send_json({'type':'message','text':'WebSocket test'}); assert ws.receive_json()['type']=='ack'
     assert c.get(f'/api/v1/chat/{sid}/messages',headers={'Authorization':'Bearer '+b}).json()[0]['text']=='WebSocket test'
     assert c.get('/health').headers['X-Request-ID']
+
+def test_receipts_and_capacity():
+    def headers(email):
+        t=c.post('/api/v1/auth/login',json={'email':email,'password':'password-123456'}).json()['access_token']
+        return {'Authorization':'Bearer '+t}
+    a,b,other=[headers(x+'@example.test') for x in ('a','b','c')]
+    sid=c.get('/api/v1/chat/sessions',headers=a).json()[-1]['id']
+    mid=c.get(f'/api/v1/chat/{sid}/messages',headers=b).json()[-1]['id']
+    assert c.post(f'/api/v1/chat/{sid}/read',headers=other,json={'message_id':mid}).status_code==403
+    assert c.post(f'/api/v1/chat/{sid}/read',headers=b,json={'message_id':mid}).json()['message_id']==mid
+    assert c.get(f'/api/v1/chat/{sid}/read',headers=a).json()==[{'mine':False,'message_id':mid}]
+    assert c.post('/api/v1/matching/request',headers=other,json={'topics':['work']}).json()['status']=='NO_MATCH'
+    assert c.post(f'/api/v1/chat/{sid}/end',headers=a).status_code==200
+    assert c.post('/api/v1/matching/request',headers=other,json={'topics':['work']}).json()['status']=='MATCHED'
