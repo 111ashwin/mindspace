@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "MindSpace v0.2",
+    "name": "MindSpace v0.6",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -25,6 +25,10 @@
         "url": "{{base_url}}/api/v1/auth/register",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
@@ -41,6 +45,10 @@
         "method": "POST",
         "url": "{{base_url}}/api/v1/auth/login",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
@@ -59,6 +67,10 @@
         "url": "{{base_url}}/api/v1/auth/refresh",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
@@ -76,20 +88,14 @@
         "url": "{{base_url}}/api/v1/auth/logout",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -101,17 +107,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/users/me",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -121,20 +122,14 @@
         "url": "{{base_url}}/api/v1/users/me",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -146,7 +141,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/moods",
-        "header": []
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -154,7 +154,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/topics",
-        "header": []
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -164,20 +169,14 @@
         "url": "{{base_url}}/api/v1/moods/log",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -191,20 +190,14 @@
         "url": "{{base_url}}/api/v1/listeners/apply",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -215,18 +208,13 @@
       "name": "Approve",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/admin/listeners/{{id}}/approve",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/admin/listeners/{id}/approve",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -236,20 +224,14 @@
         "url": "{{base_url}}/api/v1/listeners/availability",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -263,20 +245,14 @@
         "url": "{{base_url}}/api/v1/matching/request",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -288,58 +264,42 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/chat/sessions",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Messages",
       "request": {
         "method": "GET",
-        "url": "{{base_url}}/api/v1/chat/{{id}}/messages",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/chat/{id}/messages",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Send",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/chat/{{id}}/messages",
+        "url": "{{base_url}}/api/v1/chat/{id}/messages",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -350,41 +310,30 @@
       "name": "End",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/chat/{{id}}/end",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/chat/{id}/end",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Feedback",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/chat/{{id}}/feedback",
+        "url": "{{base_url}}/api/v1/chat/{id}/feedback",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -395,41 +344,30 @@
       "name": "Block",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/blocks/{{peer}}",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/blocks/{peer}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Report",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/chat/{{id}}/report",
+        "url": "{{base_url}}/api/v1/chat/{id}/report",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -441,17 +379,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/admin/reports",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -461,20 +394,14 @@
         "url": "{{base_url}}/api/v1/admin/experts",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -486,40 +413,29 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/experts",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Slot",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/admin/experts/{{id}}/slots",
+        "url": "{{base_url}}/api/v1/admin/experts/{id}/slots",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -530,36 +446,26 @@
       "name": "Slots",
       "request": {
         "method": "GET",
-        "url": "{{base_url}}/api/v1/experts/{{id}}/slots",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/experts/{id}/slots",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Book",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/bookings/{{slot_id}}",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/bookings/{slot_id}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -567,43 +473,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/bookings",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Wallet",
-      "request": {
-        "method": "GET",
-        "url": "{{base_url}}/api/v1/wallet",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "name": "Plans",
-      "request": {
-        "method": "GET",
-        "url": "{{base_url}}/api/v1/subscriptions/plans",
-        "header": []
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -611,17 +486,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/notifications",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -629,17 +499,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/community/posts",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -649,20 +514,14 @@
         "url": "{{base_url}}/api/v1/community/posts",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -673,18 +532,13 @@
       "name": "Publish",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/admin/posts/{{id}}/approve",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/admin/posts/{id}/approve",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -692,7 +546,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/assessments",
-        "header": []
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -702,20 +561,14 @@
         "url": "{{base_url}}/api/v1/assessments/checkin",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -729,20 +582,14 @@
         "url": "{{base_url}}/api/v1/companion/messages",
         "header": [
           {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -754,17 +601,12 @@
       "request": {
         "method": "POST",
         "url": "{{base_url}}/api/v1/payments/verify",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -772,58 +614,42 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/listeners/favorites",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Cancel",
       "request": {
         "method": "POST",
-        "url": "{{base_url}}/api/v1/bookings/{{id}}/cancel",
-        "header": [],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        }
+        "url": "{{base_url}}/api/v1/bookings/{id}/cancel",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
       "name": "Review",
       "request": {
         "method": "PATCH",
-        "url": "{{base_url}}/api/v1/admin/reports/{{id}}",
+        "url": "{{base_url}}/api/v1/admin/reports/{id}",
         "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
           {
             "key": "Content-Type",
             "value": "application/json"
           }
         ],
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{access_token}}",
-              "type": "string"
-            }
-          ]
-        },
         "body": {
           "mode": "raw",
           "raw": "{}"
@@ -835,7 +661,562 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/api/v1/safety/resources",
-        "header": []
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mark Read",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/chat/{id}/read",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Read Status",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/chat/{id}/read",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Enqueue",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/matching/queue",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Queue Status",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/matching/queue/{id}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Retry",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/matching/queue/{id}/retry",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel Queue",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/matching/queue/{id}/cancel",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Comment",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/community/posts/{id}/comments",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Comments",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/community/posts/{id}/comments",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Approve Comment",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/admin/comments/{id}/approve",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Like",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/api/v1/community/posts/{id}/like",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unlike",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/v1/community/posts/{id}/like",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read Notification",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/notifications/{id}/read",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mood History",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/moods/history",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Assessment History",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/assessments/history",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Activities",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/self-care/activities",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Complete",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/self-care/activities/{id}/complete",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/self-care/history",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reschedule",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/bookings/{id}/reschedule",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Users",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/admin/users",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Questionnaire",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/wellness/questionnaire",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Results",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/wellness/results",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Assess",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/wellness/results",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Unread",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/notifications/unread-count",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read All",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/notifications/read-all",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Change",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base_url}}/api/v1/admin/users/{id}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Audit",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/admin/audit",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Permissions",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/users/me/permissions",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Balance",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/wallet",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Order",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/payments/orders",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Confirm",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/admin/payments/{id}/test-confirm",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Plans",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/subscriptions/plans",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Subscription",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/subscriptions/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Purchase",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/subscriptions/plus",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Heartbeat",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/presence/heartbeat",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Presence",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/presence/me",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Payment Status",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/payments/orders/{id}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel Subscription",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/subscriptions/cancel",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Renew Subscription",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/subscriptions/renew",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ]
       }
     },
     {
@@ -843,838 +1224,12 @@
       "request": {
         "method": "GET",
         "url": "{{base_url}}/health",
-        "header": []
-      }
-    },
-    {
-      "name": "GET chat read receipt",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{{session_id}}/read"
-      }
-    },
-    {
-      "name": "POST chat read receipt",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          },
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{{session_id}}/read",
-        "body": {
-          "mode": "raw",
-          "raw": "{\"message_id\": 1}"
-        }
-      }
-    },
-    {
-      "name": "POST /api/v1/auth/register",
-      "request": {
-        "method": "POST",
         "header": [
           {
             "key": "Authorization",
             "value": "Bearer {{access_token}}"
           }
-        ],
-        "url": "{{base_url}}/api/v1/auth/register"
-      }
-    },
-    {
-      "name": "POST /api/v1/auth/login",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/auth/login"
-      }
-    },
-    {
-      "name": "POST /api/v1/auth/refresh",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/auth/refresh"
-      }
-    },
-    {
-      "name": "POST /api/v1/auth/logout",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/auth/logout"
-      }
-    },
-    {
-      "name": "GET /api/v1/users/me",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/users/me"
-      }
-    },
-    {
-      "name": "PATCH /api/v1/users/me",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/users/me"
-      }
-    },
-    {
-      "name": "GET /api/v1/moods",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/moods"
-      }
-    },
-    {
-      "name": "GET /api/v1/topics",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/topics"
-      }
-    },
-    {
-      "name": "POST /api/v1/moods/log",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/moods/log"
-      }
-    },
-    {
-      "name": "POST /api/v1/listeners/apply",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/listeners/apply"
-      }
-    },
-    {
-      "name": "POST /api/v1/admin/listeners/{id}/approve",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/listeners/{id}/approve"
-      }
-    },
-    {
-      "name": "PATCH /api/v1/listeners/availability",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/listeners/availability"
-      }
-    },
-    {
-      "name": "POST /api/v1/matching/request",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/matching/request"
-      }
-    },
-    {
-      "name": "GET /api/v1/chat/sessions",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/sessions"
-      }
-    },
-    {
-      "name": "GET /api/v1/chat/{id}/messages",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/messages"
-      }
-    },
-    {
-      "name": "POST /api/v1/chat/{id}/messages",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/messages"
-      }
-    },
-    {
-      "name": "POST /api/v1/chat/{id}/end",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/end"
-      }
-    },
-    {
-      "name": "POST /api/v1/chat/{id}/feedback",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/feedback"
-      }
-    },
-    {
-      "name": "POST /api/v1/blocks/{peer}",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/blocks/{peer}"
-      }
-    },
-    {
-      "name": "POST /api/v1/chat/{id}/report",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/report"
-      }
-    },
-    {
-      "name": "GET /api/v1/admin/reports",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/reports"
-      }
-    },
-    {
-      "name": "POST /api/v1/admin/experts",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/experts"
-      }
-    },
-    {
-      "name": "GET /api/v1/experts",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/experts"
-      }
-    },
-    {
-      "name": "POST /api/v1/admin/experts/{id}/slots",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/experts/{id}/slots"
-      }
-    },
-    {
-      "name": "GET /api/v1/experts/{id}/slots",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/experts/{id}/slots"
-      }
-    },
-    {
-      "name": "POST /api/v1/bookings/{slot_id}",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/bookings/{slot_id}"
-      }
-    },
-    {
-      "name": "GET /api/v1/bookings",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/bookings"
-      }
-    },
-    {
-      "name": "GET /api/v1/wallet",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/wallet"
-      }
-    },
-    {
-      "name": "GET /api/v1/subscriptions/plans",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/subscriptions/plans"
-      }
-    },
-    {
-      "name": "GET /api/v1/notifications",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/notifications"
-      }
-    },
-    {
-      "name": "GET /api/v1/community/posts",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/community/posts"
-      }
-    },
-    {
-      "name": "POST /api/v1/community/posts",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/community/posts"
-      }
-    },
-    {
-      "name": "POST /api/v1/admin/posts/{id}/approve",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/posts/{id}/approve"
-      }
-    },
-    {
-      "name": "GET /api/v1/assessments",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/assessments"
-      }
-    },
-    {
-      "name": "POST /api/v1/assessments/checkin",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/assessments/checkin"
-      }
-    },
-    {
-      "name": "POST /api/v1/companion/messages",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/companion/messages"
-      }
-    },
-    {
-      "name": "POST /api/v1/payments/verify",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/payments/verify"
-      }
-    },
-    {
-      "name": "GET /api/v1/listeners/favorites",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/listeners/favorites"
-      }
-    },
-    {
-      "name": "POST /api/v1/bookings/{id}/cancel",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/bookings/{id}/cancel"
-      }
-    },
-    {
-      "name": "PATCH /api/v1/admin/reports/{id}",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/reports/{id}"
-      }
-    },
-    {
-      "name": "GET /api/v1/safety/resources",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/safety/resources"
-      }
-    },
-    {
-      "name": "POST /api/v1/chat/{id}/read",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/read"
-      }
-    },
-    {
-      "name": "GET /api/v1/chat/{id}/read",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/chat/{id}/read"
-      }
-    },
-    {
-      "name": "POST /api/v1/matching/queue",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/matching/queue"
-      }
-    },
-    {
-      "name": "GET /api/v1/matching/queue/{id}",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/matching/queue/{id}"
-      }
-    },
-    {
-      "name": "POST /api/v1/matching/queue/{id}/retry",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/matching/queue/{id}/retry"
-      }
-    },
-    {
-      "name": "POST /api/v1/matching/queue/{id}/cancel",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/matching/queue/{id}/cancel"
-      }
-    },
-    {
-      "name": "POST /api/v1/community/posts/{id}/comments",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/community/posts/{id}/comments"
-      }
-    },
-    {
-      "name": "GET /api/v1/community/posts/{id}/comments",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/community/posts/{id}/comments"
-      }
-    },
-    {
-      "name": "POST /api/v1/admin/comments/{id}/approve",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/comments/{id}/approve"
-      }
-    },
-    {
-      "name": "PUT /api/v1/community/posts/{id}/like",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/community/posts/{id}/like"
-      }
-    },
-    {
-      "name": "DELETE /api/v1/community/posts/{id}/like",
-      "request": {
-        "method": "DELETE",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/community/posts/{id}/like"
-      }
-    },
-    {
-      "name": "PATCH /api/v1/notifications/{id}/read",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/notifications/{id}/read"
-      }
-    },
-    {
-      "name": "GET /api/v1/moods/history",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/moods/history"
-      }
-    },
-    {
-      "name": "GET /api/v1/assessments/history",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/assessments/history"
-      }
-    },
-    {
-      "name": "GET /api/v1/self-care/activities",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/self-care/activities"
-      }
-    },
-    {
-      "name": "POST /api/v1/self-care/activities/{id}/complete",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/self-care/activities/{id}/complete"
-      }
-    },
-    {
-      "name": "GET /api/v1/self-care/history",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/self-care/history"
-      }
-    },
-    {
-      "name": "POST /api/v1/bookings/{id}/reschedule",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/bookings/{id}/reschedule"
-      }
-    },
-    {
-      "name": "GET /api/v1/admin/users",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/api/v1/admin/users"
-      }
-    },
-    {
-      "name": "GET /health",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "Authorization",
-            "value": "Bearer {{access_token}}"
-          }
-        ],
-        "url": "{{base_url}}/health"
+        ]
       }
     }
   ]

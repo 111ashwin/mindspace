@@ -1,13 +1,12 @@
+from app.core.permissions import require
 from datetime import datetime, timezone, timedelta
-
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import select
-
 from app.core.security import current, admin
-from app.db.repository import add, get, owned, rows, out, update
 from app.db.session import db, Record
-from app.modules.peer import Topics, blocked
+from app.db.repository import add, get, owned, rows, out, update
+from app.modules.peer import Topics, access, blocked
 from app.services.matching import allocate
 
 router = APIRouter()
@@ -101,7 +100,7 @@ def comment(id: int, p: Text, u=Depends(current), s=Depends(db)):
 
 
 @router.post("/admin/comments/{id}/approve")
-def approve_comment(id: int, u=Depends(admin), s=Depends(db)):
+def approve_comment(id: int, u=Depends(require("moderate")), s=Depends(db)):
     r = get(s, "comment", id)
     update(r, status="PUBLISHED")
     s.commit()

@@ -1,6 +1,5 @@
-from fastapi import HTTPException
 from sqlalchemy import select
-
+from fastapi import HTTPException
 from .session import Record
 
 

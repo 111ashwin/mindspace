@@ -1,4 +1,4 @@
 [tool.black]
-line-length = 100
-target-version = ["py312"]
-skip-string-normalization = false
+line-length = 88
+target-version = ['py312']
+extend-exclude = '/(\.venv|venv)/'

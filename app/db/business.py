@@ -1,6 +1,13 @@
-from sqlalchemy import ForeignKey, String, JSON, CheckConstraint
+from sqlalchemy import (
+    ForeignKey,
+    String,
+    Integer,
+    Boolean,
+    JSON,
+    UniqueConstraint,
+    CheckConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column
-
 from app.db.session import Base
 
 

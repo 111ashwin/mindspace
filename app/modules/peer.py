@@ -1,11 +1,11 @@
-from fastapi import APIRouter, Depends
+from app.core.permissions import require
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import delete
-
-from app.core.security import current, admin
+from sqlalchemy import select, delete
 from app.db.chat_models import ActiveParticipant
+from app.db.session import db, Record
 from app.db.repository import *
-from app.db.session import db
+from app.core.security import current, admin
 
 router = APIRouter()
 TOPICS = ["relationships", "work", "family", "studies", "stress", "loneliness", "other"]
@@ -77,7 +77,11 @@ def apply(p: Topics, u=Depends(current), s=Depends(db)):
     if rows(s, "listener", u.id):
         raise HTTPException(409, "Already applied")
     r = add(
-        s, "listener", u.id, {**p.model_dump(), "approved": False, "available": False}, str(u.id)
+        s,
+        "listener",
+        u.id,
+        {**p.model_dump(), "approved": False, "available": False},
+        str(u.id),
     )
     s.commit()
     return out(r)
@@ -87,12 +91,15 @@ def apply(p: Topics, u=Depends(current), s=Depends(db)):
 def approve(id: int, u=Depends(admin), s=Depends(db)):
     r = get(s, "listener", id)
     update(r, approved=True)
+    account = get(s, "user", r.owner)
+    if account.data["role"] == "user":
+        update(account, role="listener")
     s.commit()
     return out(r)
 
 
 @router.patch("/listeners/availability")
-def availability(p: Availability, u=Depends(current), s=Depends(db)):
+def availability(p: Availability, u=Depends(require("listen")), s=Depends(db)):
     rr = rows(s, "listener", u.id)
     if not rr or not rr[0].data["approved"]:
         raise HTTPException(403, "Approval required")
@@ -192,5 +199,5 @@ def report(id: int, p: Message, u=Depends(current), s=Depends(db)):
 
 
 @router.get("/admin/reports")
-def reports(u=Depends(admin), s=Depends(db)):
+def reports(u=Depends(require("moderate")), s=Depends(db)):
     return [out(r) for r in rows(s, "report")]

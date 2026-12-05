@@ -1,9 +1,9 @@
+from app.core.permissions import require
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-
 from app.core.security import current, admin
-from app.db.repository import rows, get, out, update
 from app.db.session import db
+from app.db.repository import rows, get, out, update
 
 router = APIRouter()
 
@@ -34,7 +34,7 @@ class Review(BaseModel):
 
 
 @router.patch("/admin/reports/{id}")
-def review(id: int, p: Review, u=Depends(admin), s=Depends(db)):
+def review(id: int, p: Review, u=Depends(require("moderate")), s=Depends(db)):
     r = get(s, "report", id)
     update(r, status=p.status, reviewed_by=u.id)
     s.commit()

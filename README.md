@@ -34,3 +34,8 @@ Adds a durable database-backed matching request queue (explicit retry endpoint, 
 
 ## v0.5.0
 Run `alembic upgrade head` before starting. Seven new relational tables coexist with legacy records. New wellness results are nonclinical and separate from legacy check-ins. Wallet amounts are integer paise. Set ENABLE_TEST_PAYMENTS=1 only in isolated local development; admin test-confirm credits simulated funds, never real money. Plus costs 19900 paise for 30 days; free/plus quotas are 3/20 successful matches per UTC day. Existing usage is not backfilled. Set REDIS_URL=redis://localhost:6379/0 and run docker compose up -d redis for heartbeat presence (60 seconds). No live gateway, Redis Pub/Sub, complete RBAC or full normalization yet. Legacy Postman collection remains v0.4; use updated Swagger for new routes. Tests use SQLite and legacy fixture order. Do not deploy publicly.
+
+## v0.6.0 incremental upgrade
+Back up the database, install requirements, run `alembic upgrade head` (0004_listener_roles), then run the server. Existing approved listeners with role user are promoted to listener. Moderators can review reports and approve posts/comments. Payment status is owner-only. Subscription cancellation is immediate without refund (development policy); renewal is manual and debits the wallet. No live payments are supported.
+
+Black configuration is included. Black could not be installed in the build environment, so formatting has NOT been executed. On your Mac run `pip install -r requirements-dev.txt`, `python -m black .`, then `python -m black --check .`. Postman requests are templates. Run `PYTHONPATH=. pytest -q` for the SQLite regression suite. Redis, PostgreSQL concurrency, AI, live payments and full normalization remain pending.

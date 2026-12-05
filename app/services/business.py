@@ -1,12 +1,13 @@
-from datetime import datetime, timezone
-
-from fastapi import HTTPException
+from datetime import datetime, timezone, timedelta
 from sqlalchemy import select
-
-from app.db.business import Wallet, Ledger, Subscription, Usage
+from fastapi import HTTPException
 from app.db.session import Record
+from app.db.business import Wallet, Ledger, Subscription, Usage
 
-PLANS = {"free": {"price": 0, "daily_chats": 3}, "plus": {"price": 19900, "daily_chats": 20}}
+PLANS = {
+    "free": {"price": 0, "daily_chats": 3},
+    "plus": {"price": 19900, "daily_chats": 20},
+}
 
 
 def now():

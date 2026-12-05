@@ -1,7 +1,5 @@
 import asyncio
-
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect, HTTPException
-
 from app.core.security import decode
 from app.db.session import Session, Record
 from app.modules.peer import access, messages, send, Message, blocked
@@ -25,7 +23,9 @@ async def chat(ws: WebSocket, id: int):
                 if not u or u.kind != "user" or u.data.get("disabled"):
                     raise HTTPException(401)
                 c = access(s, id, u)
-                if c.data["status"] != "ACTIVE" or blocked(s, c.owner, c.data["listener"]):
+                if c.data["status"] != "ACTIVE" or blocked(
+                    s, c.owner, c.data["listener"]
+                ):
                     await ws.close(1008)
                     return
                 history = messages(id, u, s)

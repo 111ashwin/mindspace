@@ -1,17 +1,22 @@
-import os
-import uuid
+import os, uuid
 from datetime import timedelta
-
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy import select
-
-from app.core.permissions import require, ROLES
+from sqlalchemy import select, delete
 from app.core.security import current
-from app.db.business import Assessment, Wallet, Ledger, Payment, Subscription, Usage, Audit
-from app.db.repository import rows, update, get
-from app.db.session import db
-from app.services.business import now, lock, move, plan, PLANS
+from app.core.permissions import require, ROLES
+from app.db.session import db, Record
+from app.db.business import (
+    Assessment,
+    Wallet,
+    Ledger,
+    Payment,
+    Subscription,
+    Usage,
+    Audit,
+)
+from app.db.repository import rows, out, update, get, add
+from app.services.business import now, lock, wallet, move, plan, PLANS
 
 router = APIRouter()
 
@@ -35,7 +40,9 @@ def questionnaire():
 @router.post("/wellness/results")
 def assess(p: Answers, u=Depends(current), s=Depends(db)):
     score = sum(p.model_dump().values())
-    r = Assessment(user_id=u.id, answers=p.model_dump(), score=score, created_at=now().isoformat())
+    r = Assessment(
+        user_id=u.id, answers=p.model_dump(), score=score, created_at=now().isoformat()
+    )
     s.add(r)
     s.commit()
     return {
@@ -96,7 +103,9 @@ def change(id: int, p: UserChange, u=Depends(require("manage_users")), s=Depends
     if p.disabled:
         for x in rows(s, "refresh", id):
             s.delete(x)
-    s.add(Audit(actor=u.id, target=id, action=str(changes), created_at=now().isoformat()))
+    s.add(
+        Audit(actor=u.id, target=id, action=str(changes), created_at=now().isoformat())
+    )
     s.commit()
     return {"id": id, "role": r.data["role"], "disabled": r.data.get("disabled", False)}
 
@@ -104,7 +113,12 @@ def change(id: int, p: UserChange, u=Depends(require("manage_users")), s=Depends
 @router.get("/admin/audit")
 def audit(u=Depends(require("manage_users")), s=Depends(db)):
     return [
-        {"actor": r.actor, "target": r.target, "action": r.action, "created_at": r.created_at}
+        {
+            "actor": r.actor,
+            "target": r.target,
+            "action": r.action,
+            "created_at": r.created_at,
+        }
         for r in s.scalars(select(Audit).order_by(Audit.id.desc()).limit(100))
     ]
 
@@ -124,7 +138,10 @@ def balance(u=Depends(current), s=Depends(db)):
         "transactions": [
             {"id": r.id, "amount": r.amount, "reference": r.reference}
             for r in s.scalars(
-                select(Ledger).where(Ledger.user_id == u.id).order_by(Ledger.id.desc()).limit(100)
+                select(Ledger)
+                .where(Ledger.user_id == u.id)
+                .order_by(Ledger.id.desc())
+                .limit(100)
             )
         ],
         "payments_enabled": False,
@@ -163,14 +180,20 @@ def confirm(id: int, u=Depends(require("test_payments")), s=Depends(db)):
 
 @router.get("/subscriptions/plans")
 def plans():
-    return [{"id": k, **v, "currency": "INR", "unit": "paise"} for k, v in PLANS.items()]
+    return [
+        {"id": k, **v, "currency": "INR", "unit": "paise"} for k, v in PLANS.items()
+    ]
 
 
 @router.get("/subscriptions/me")
 def subscription(u=Depends(current), s=Depends(db)):
     p = plan(s, u.id)
     usage = s.get(Usage, (u.id, now().date().isoformat()))
-    return {"plan": p, "used": usage.count if usage else 0, "limit": PLANS[p]["daily_chats"]}
+    return {
+        "plan": p,
+        "used": usage.count if usage else 0,
+        "limit": PLANS[p]["daily_chats"],
+    }
 
 
 @router.post("/subscriptions/plus")
@@ -180,7 +203,9 @@ def purchase(u=Depends(current), s=Depends(db)):
         raise HTTPException(409, "Already subscribed")
     move(s, u.id, -PLANS["plus"]["price"], f"subscription:{uuid.uuid4()}")
     s.merge(
-        Subscription(user_id=u.id, plan="plus", expires=(now() + timedelta(days=30)).isoformat())
+        Subscription(
+            user_id=u.id, plan="plus", expires=(now() + timedelta(days=30)).isoformat()
+        )
     )
     s.commit()
     return {"plan": "plus"}

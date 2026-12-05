@@ -1,5 +1,4 @@
 import os
-
 from sqlalchemy import create_engine, Integer, String, JSON, UniqueConstraint
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -28,3 +27,5 @@ def db():
 
 
 # Register relational models for bootstrap and Alembic.
+from app.db import chat_models
+from app.db import business

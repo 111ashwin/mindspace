@@ -1,12 +1,8 @@
-import jwt
-import os
-import secrets
-import time
-
+import os, time, secrets, jwt
 from argon2 import PasswordHasher
 from fastapi import HTTPException, Depends
 from fastapi.security import HTTPBearer
-
+from sqlalchemy import select
 from app.db.session import db, Record
 
 secret = os.environ.get("JWT_SECRET")
@@ -32,7 +28,10 @@ def token(uid, kind):
 def decode(t, kind):
     try:
         p = jwt.decode(
-            t, secret, algorithms=["HS256"], options={"require": ["exp", "sub", "jti", "typ"]}
+            t,
+            secret,
+            algorithms=["HS256"],
+            options={"require": ["exp", "sub", "jti", "typ"]},
         )
         if p["typ"] != kind:
             raise ValueError()

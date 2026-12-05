@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends
+from app.core.permissions import require
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-
 from app.core.security import current, admin
-from app.db.repository import *
 from app.db.session import db
+from app.db.repository import *
 
 router = APIRouter()
 
@@ -49,7 +49,8 @@ def slots(id: int, u=Depends(current), s=Depends(db)):
         out(r)
         for r in rows(s, "slot", id)
         if not any(
-            b.data["slot"] == r.id and b.data["status"] == "BOOKED" for b in rows(s, "booking")
+            b.data["slot"] == r.id and b.data["status"] == "BOOKED"
+            for b in rows(s, "booking")
         )
     ]
 
@@ -87,7 +88,7 @@ def post(p: Text, u=Depends(current), s=Depends(db)):
 
 
 @router.post("/admin/posts/{id}/approve")
-def publish(id: int, u=Depends(admin), s=Depends(db)):
+def publish(id: int, u=Depends(require("moderate")), s=Depends(db)):
     r = get(s, "post", id)
     update(r, status="PUBLISHED")
     s.commit()
@@ -110,7 +111,10 @@ def assessments():
     return [
         {
             "id": "checkin",
-            "questions": ["How would you rate your mood today?", "How rested do you feel?"],
+            "questions": [
+                "How would you rate your mood today?",
+                "How rested do you feel?",
+            ],
             "scale": [1, 5],
             "clinical": False,
         }
