@@ -7,5 +7,8 @@ services:
       POSTGRES_DB: mindspace
     ports: ['127.0.0.1:5434:5432']
     volumes: ['pgdata:/var/lib/postgresql/data']
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
 volumes:
   pgdata:
